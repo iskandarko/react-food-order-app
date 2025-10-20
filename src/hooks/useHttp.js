@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 
-export function useHttp(url, method = 'GET') {
+const API_URL = import.meta.env.VITE_API_URL;
+
+export function useHttp(endpoint, method = 'GET') {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -25,6 +27,7 @@ export function useHttp(url, method = 'GET') {
           }
         }
 
+        const url = `${API_URL}${endpoint}`;
         const response = await fetch(url, config);
 
         if (!response.ok) {
@@ -42,7 +45,7 @@ export function useHttp(url, method = 'GET') {
         setIsLoading(false);
       }
     },
-    [url, method]
+    [endpoint, method]
   );
 
   useEffect(() => {

@@ -2,10 +2,8 @@ import MealItem from './MealItem.jsx';
 import { useHttp } from '../hooks/useHttp.js';
 import styles from './Meals.module.css';
 
-const API_URL = 'http://localhost:3000';
-
 export default function Meals() {
-  const { data: loadedMeals, isLoading, error } = useHttp(`${API_URL}/meals`);
+  const { data: loadedMeals, isLoading, error } = useHttp('/meals');
 
   if (isLoading) {
     return <p className={styles.center}>Fetching meals...</p>;

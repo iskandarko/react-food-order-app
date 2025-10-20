@@ -92,20 +92,29 @@ src/
 
 ## Running the Application
 
-1. Start the backend server:
+1. Create a `.env` file in the root directory:
+```bash
+cp .env.example .env
+```
+
+2. Start the backend server:
 ```bash
 cd backend
 npm install
 node app.js
 ```
 
-2. Start the React dev server:
+3. Start the React dev server:
 ```bash
 npm install
 npm run dev
 ```
 
-3. Open http://localhost:5173 in your browser
+4. Open http://localhost:5173 in your browser
+
+## Environment Variables
+
+- `VITE_API_URL` - Backend API URL (default: `http://localhost:3000`)
 
 ## BEM CSS Methodology
 
