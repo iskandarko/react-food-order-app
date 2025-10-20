@@ -1,13 +1,17 @@
 import { useContext, useActionState } from 'react';
 import { CartContext } from '../store/CartContext.jsx';
 import { currencyFormatter } from '../utils/formatting.js';
-import { submitOrder } from '../utils/http.js';
+import { useHttp } from '../hooks/useHttp.js';
 import Modal from './UI/Modal.jsx';
 import Button from './UI/Button.jsx';
 import styles from './Checkout.module.css';
 
+const API_URL = 'http://localhost:3000';
+
 export default function Checkout({ open, onClose }) {
   const cartCtx = useContext(CartContext);
+
+  const { sendRequest: submitOrderRequest } = useHttp(`${API_URL}/orders`, 'POST');
 
   const cartTotal = cartCtx.items.reduce(
     (totalPrice, item) => totalPrice + item.quantity * item.price,
@@ -24,9 +28,11 @@ export default function Checkout({ open, onClose }) {
     };
 
     try {
-      await submitOrder({
-        items: cartCtx.items,
-        customer: customerData,
+      await submitOrderRequest({
+        order: {
+          items: cartCtx.items,
+          customer: customerData,
+        },
       });
 
       cartCtx.clearCart();
